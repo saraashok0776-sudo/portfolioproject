@@ -1,0 +1,361 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Sarani B Portfolio</title>
+<meta name="claude:search" content="Personal portfolio of Sarani B, a B.Tech Computer Science and Business Systems student. Shows an about section, skills, projects, education, certifications and contact links. Dark, modern single-page design with a blue accent. Also known as a student resume website or personal profile page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single centred column, sticky nav, hero with a "profile card" panel, sections divided by mono labels */
+:root {
+  --bg: #0d1220;
+  --surface: #141b2d;
+  --surface-2: #1a2338;
+  --line: #26314b;
+  --fg: #e7ecf6;
+  --muted: #98a3bd;
+  --accent: #7cb2ff;
+  --accent-2: #a99bff;
+  --accent-ink: #0d1220;
+  --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px); z-index: 10;
+  background: var(--bg);
+}
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+.wrap {
+  max-width: 1040px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Nav */
+.nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; text-decoration: none; letter-spacing: -0.01em; }
+.brand span { color: var(--accent); }
+.nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+.nav ul a { text-decoration: none; color: var(--muted); font-size: 0.9rem; transition: color .2s; }
+.nav ul a:hover { color: var(--fg); }
+@media (max-width: 640px) { .nav ul { display: none; } }
+
+/* Hero */
+.hero { padding-block: 72px 56px; }
+.hero .wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; }
+.hero .wrap > * { min-width: 0; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--accent);
+}
+h1 {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(2.4rem, 6vw, 3.8rem); line-height: 1.05; letter-spacing: -0.03em;
+  margin: 14px 0 18px; text-wrap: balance;
+}
+h1 .grad {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.lead { color: var(--muted); font-size: 1.1rem; max-width: 34em; margin: 0 0 28px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 0.95rem;
+  text-decoration: none; border: 1px solid var(--line); transition: transform .15s, border-color .2s, background .2s;
+}
+.btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.primary:hover { background: #95c1ff; }
+.btn svg { width: 18px; height: 18px; flex: none; }
+
+.idcard {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+  padding: 28px; position: relative; overflow: hidden;
+}
+.idcard::after {
+  content: ""; position: absolute; width: 220px; height: 220px; right: -80px; top: -80px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent-2) 35%, transparent), transparent 70%);
+  pointer-events: none;
+}
+.avatar {
+  width: 72px; height: 72px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; color: var(--accent-ink);
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  margin-bottom: 18px;
+}
+.idcard dl { margin: 0; display: grid; gap: 14px; }
+.idcard dt { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.idcard dd { margin: 2px 0 0; font-weight: 500; }
+
+/* Sections */
+section.block { padding-block: 64px; border-top: 1px solid var(--line); }
+.sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 32px; flex-wrap: wrap; }
+.sec-head h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+  letter-spacing: -0.02em; margin: 0; text-wrap: balance;
+}
+.sec-head .eyebrow { color: var(--muted); }
+
+.about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; }
+.about-grid > * { min-width: 0; }
+.about-grid p { margin: 0 0 16px; color: #c9d1e3; max-width: 62ch; }
+.focus { display: grid; gap: 12px; align-content: start; }
+.focus div {
+  padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+}
+.focus strong { display: block; font-family: var(--font-display); font-weight: 600; margin-bottom: 2px; }
+.focus span { color: var(--muted); font-size: 0.92rem; }
+
+/* Skills */
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.skill {
+  padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  transition: border-color .2s;
+}
+.skill:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+.skill h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; margin: 0 0 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.chips li {
+  font-family: var(--font-mono); font-size: 0.78rem; padding: 5px 10px; border-radius: 999px;
+  background: var(--surface-2); border: 1px solid var(--line); color: #cfd7ea;
+}
+
+/* Projects */
+.projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+@media (max-width: 880px) { .projects { grid-template-columns: 1fr; } }
+.project {
+  display: flex; flex-direction: column; gap: 14px;
+  padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  transition: transform .2s, border-color .2s;
+}
+.project:hover { transform: translateY(-3px); border-color: var(--accent); }
+.project .icon {
+  width: 44px; height: 44px; border-radius: 11px; display: grid; place-items: center;
+  background: var(--surface-2); border: 1px solid var(--line); color: var(--accent);
+}
+.project .icon svg { width: 22px; height: 22px; }
+.project h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; margin: 0; }
+.project p { margin: 0; color: var(--muted); font-size: 0.95rem; flex: 1; }
+
+/* Timeline-ish lists */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.two-col > * { min-width: 0; }
+@media (max-width: 760px) { .two-col, .about-grid, .hero .wrap { grid-template-columns: 1fr; } }
+.edu {
+  padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+}
+.edu .years { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); }
+.edu h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; margin: 6px 0 4px; }
+.edu p { margin: 0; color: var(--muted); }
+.certs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.certs li {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+}
+.certs svg { width: 20px; height: 20px; color: var(--accent); flex: none; margin-top: 3px; }
+.certs strong { display: block; font-weight: 600; }
+.certs span { color: var(--muted); font-size: 0.9rem; }
+
+/* Contact */
+.contact {
+  text-align: left; padding: 40px; border-radius: 20px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, var(--surface)), var(--surface));
+  border: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+}
+.contact h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.5rem, 3.5vw, 2rem); margin: 0 0 6px; letter-spacing: -0.02em; }
+.contact p { margin: 0; color: var(--muted); max-width: 40ch; }
+@media (max-width: 520px) { .contact { padding: 26px; } }
+
+footer { padding-block: 32px 40px; color: var(--muted); font-size: 0.85rem; }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+</style>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">Sarani<span>.</span>B</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">B.Tech · Computer Science &amp; Business Systems</div>
+      <h1>Hi, I'm <span class="grad">Sarani B</span>. I build web apps and turn data into insight.</h1>
+      <p class="lead">A second-year CSBS student who enjoys building web applications, exploring cloud-based learning, and working with business intelligence tools like Power BI.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">View my projects</a>
+        <a class="btn" href="https://www.linkedin.com/in/sarani-b-093720381" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+    <aside class="idcard" aria-label="Quick profile">
+      <div class="avatar" aria-hidden="true">SB</div>
+      <dl>
+        <div><dt>Studying</dt><dd>B.Tech CSBS, 2nd year</dd></div>
+        <div><dt>College</dt><dd>Hindusthan College of Engineering and Technology, Coimbatore</dd></div>
+        <div><dt>Graduating</dt><dd>2029</dd></div>
+        <div><dt>Interests</dt><dd>Web apps · Cloud · Business Intelligence</dd></div>
+      </dl>
+    </aside>
+  </div>
+</header>
+
+<main>
+  <section class="block" id="about">
+    <div class="wrap">
+      <div class="sec-head"><h2>About me</h2><span class="eyebrow">Who I am</span></div>
+      <div class="about-grid">
+        <div>
+          <p>I'm Sarani, a Computer Science and Business Systems student at Hindusthan College of Engineering and Technology, Coimbatore. My course sits where technology meets business, and that is exactly the space I enjoy working in.</p>
+          <p>I like building web applications and deploying them with platforms like Vercel and Netlify. Alongside development, I've learnt business intelligence and BI tools, and I use Power BI, RStudio and Excel to analyse data and present it clearly.</p>
+          <p>I'm especially interested in cloud-based learning and keep growing my skills through courses, hackathons and workshops.</p>
+        </div>
+        <div class="focus">
+          <div><strong>Web development</strong><span>Building and deploying web applications</span></div>
+          <div><strong>Business intelligence</strong><span>Dashboards and reports that explain data</span></div>
+          <div><strong>Cloud learning</strong><span>Exploring cloud platforms and deployment</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="skills">
+    <div class="wrap">
+      <div class="sec-head"><h2>Skills &amp; tools</h2><span class="eyebrow">What I work with</span></div>
+      <div class="skills">
+        <div class="skill">
+          <h3>Web development</h3>
+          <ul class="chips"><li>Web applications</li><li>Vercel</li><li>Netlify</li></ul>
+        </div>
+        <div class="skill">
+          <h3>Data &amp; BI</h3>
+          <ul class="chips"><li>Power BI</li><li>RStudio</li><li>Excel</li><li>BI concepts</li></ul>
+        </div>
+        <div class="skill">
+          <h3>Databases</h3>
+          <ul class="chips"><li>DBMS (basic)</li><li>MongoDB</li><li>Data handling</li></ul>
+        </div>
+        <div class="skill">
+          <h3>Programming &amp; tools</h3>
+          <ul class="chips"><li>C (basic)</li><li>Java (basic)</li><li>GitHub</li><li>Version control</li></ul>
+        </div>
+        <div class="skill">
+          <h3>Business &amp; soft skills</h3>
+          <ul class="chips"><li>Business understanding</li><li>Teamwork</li><li>Communication</li></ul>
+        </div>
+        <div class="skill">
+          <h3>Learning</h3>
+          <ul class="chips"><li>Cloud computing</li><li>AI (Infosys Springboard)</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="projects">
+    <div class="wrap">
+      <div class="sec-head"><h2>Projects</h2><span class="eyebrow">Things I've built</span></div>
+      <div class="projects">
+        <article class="project">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17V11"/><path d="M13 17V7"/><path d="M18 17v-4"/></svg></div>
+          <h3>Sales Dashboard</h3>
+          <p>An interactive Power BI report on store sales that brings key figures together so trends and performance are easy to read at a glance.</p>
+          <ul class="chips"><li>Power BI</li><li>Data analysis</li></ul>
+        </article>
+        <article class="project">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg></div>
+          <h3>Voicevox</h3>
+          <p>A tool to identify and report voice clone fraud, helping people recognise AI-generated fake voices and flag them before harm is done.</p>
+          <ul class="chips"><li>AI</li><li>Fraud detection</li></ul>
+        </article>
+        <article class="project">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M7 6.5h.01"/><path d="M10 6.5h.01"/></svg></div>
+          <h3>College Website</h3>
+          <p>A website presenting information about my college, organised so students and visitors can quickly find what they need.</p>
+          <ul class="chips"><li>Web development</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="education">
+    <div class="wrap two-col">
+      <div>
+        <div class="sec-head"><h2>Education</h2></div>
+        <div class="edu">
+          <div class="years">2025 – 2029 (expected)</div>
+          <h3>B.Tech, Computer Science and Business Systems</h3>
+          <p>Hindusthan College of Engineering and Technology, Coimbatore</p>
+        </div>
+      </div>
+      <div>
+        <div class="sec-head"><h2>Certifications &amp; achievements</h2></div>
+        <ul class="certs">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.2 7 22l5-3 5 3-1.2-8.8"/></svg><div><strong>Infosys Springboard – AI</strong><span>Learning programme in Artificial Intelligence</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><div><strong>MongoDB courses</strong><span>NoSQL database fundamentals</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg><div><strong>Hackathon participant</strong><span>Built solutions under time pressure in a team</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg><div><strong>Workshop participant</strong><span>Hands-on technical workshops</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <h2>Let's connect</h2>
+          <p>I'm open to internships, projects and learning opportunities. Reach out on LinkedIn.</p>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="https://www.linkedin.com/in/sarani-b-093720381" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Sarani B</span>
+    <span>Coimbatore, India</span>
+  </div>
+</footer>
+
+</body></html>
